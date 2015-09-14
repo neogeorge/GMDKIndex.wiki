@@ -302,14 +302,14 @@
                                 <td></td>
                                 <td>
                                     @*@Html.Label("LabelTPlate5", Model.LabelTPlate5 ?? string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })*@
-                                    <div style="visibility:hidden;">無</div>
+                                    <div style="visibility:hidden;"><label class="control-label">無</label></div>
                                 </td>
                                 <td></td>
                             </tr>
                             <tr>
-                                <td><div style="visibility:hidden;">無<br />無</div></td>
+                                <td><div style="visibility:hidden;"><label class="control-label">無</label></div></td>
                                 <td style="font-weight:bold;">
-                                    <div>中</div>
+                                    中
                                     @*@Html.Label("LabelEightDoor5", Model.LabelEightDoor5 ?? string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })*@
                                 </td>
                                 <td>禽</td>
