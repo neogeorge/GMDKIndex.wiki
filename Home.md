@@ -132,7 +132,10 @@
             </table>
         </div>
         <h3>時盤</h3>
-        @Html.Raw("<label class='control-label' style='font-size:16px;'>旬:甲" + (Model.LabelTenDay ?? string.Empty) + ", 符首:" + (Model.LabelFuFirst ?? string.Empty) + ", 直使:" + (Model.LabelZhiShih ?? string.Empty) + ", 直符:" + (Model.LabelZhiFu ?? string.Empty)+ "</label>")
+        @Html.Raw("<label class='control-label' style='font-size:16px;'>旬:甲" + (Model.LabelTenDay ?? string.Empty) + "</label>")
+        @Html.Raw("<label class='control-label' style='font-size:16px;'>, 符首:" + (Model.LabelFuFirst ?? string.Empty) + "</label>")<br />
+        @Html.Raw("<label class='control-label' style='font-size:16px;'>直使:" + (Model.LabelZhiShih ?? string.Empty) + "</label>")
+        @Html.Raw("<label class='control-label' style='font-size:16px;'>, 直符:" + (Model.LabelZhiFu ?? string.Empty) + "</label>")
         <div>
             <table class="table" border="1" style="border-color: black;">
                 <tr>
@@ -306,10 +309,10 @@
                             <tr>
                                 <td><div style="visibility:hidden;">無<br />無</div></td>
                                 <td style="font-weight:bold;">
-                                    <div>中<br />宮</div>
+                                    <div>中</div>
                                     @*@Html.Label("LabelEightDoor5", Model.LabelEightDoor5 ?? string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })*@
                                 </td>
-                                <td>天<br />禽</td>
+                                <td>禽</td>
                             </tr>
                             <tr>
                                 <td></td>
