@@ -13,7 +13,7 @@
 @model FL.Class.EightTextClass
 
 @{
-    ViewBag.Title = "Index";
+    ViewBag.Title = "奇門遁甲";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
