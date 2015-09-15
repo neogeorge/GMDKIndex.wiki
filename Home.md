@@ -28,81 +28,80 @@
 
 @using (Html.BeginForm("Index", "GMDK", new { }, FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
 {
-        <div id="divPanel1">
-            <div class="col-lg-12">
-                <div class="row container-fluid" style="margin-top: 55px;">
-                    <h3 class="page-header" style="margin: 0; margin-top: 10px; margin-bottom: 10px;">奇門遁甲 </h3>
-                </div>
+    <div id="divPanel1">
+        <div class="col-lg-12">
+            <div class="row container-fluid" style="margin-top: 55px;">
+                <h3 class="page-header" style="margin: 0; margin-top: 10px; margin-bottom: 10px;">奇門遁甲 </h3>
             </div>
-
-            <div class="container-fluid">
-                <div class="form-group ">
-                    <label class="col-sm-2 control-label">遁局</label>
-                    <div class="col-sm-10">
-                        <table>
-                            <tr>
-                                <td>
-                                    @Html.DropDownList("ddlYinYang", ViewBag.ddlYinYang != null ? (ViewBag.ddlYinYang as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "col-sm-2 form-control" })
-                                </td>
-                                <td>
-                                    <div class="col-sm-1" style="text-align: center; margin: 1px 0 1px 0;"></div>
-                                </td>
-                                <td>
-                                    @Html.DropDownList("ddlBureauNumber", ViewBag.ddlBureauNumber != null ? (ViewBag.ddlBureauNumber as List<SelectListItem>) : new List<SelectListItem>(), new { @class = " col-sm-2 form-control" })
-                                </td>
-                                <td>
-                                    &nbsp;局
-                                </td>
-                            </tr>
-                        </table>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="inputPassword3" class="col-sm-2 control-label">年</label>
-                    <div class="col-sm-10">
-                        @Html.DropDownList("ddlYear", ViewBag.ddlYear != null ? (ViewBag.ddlYear as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "form-control", @style = "width:165px;" })
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label class="col-sm-2 control-label">月</label>
-                    <div class="col-sm-10">
-                        @Html.DropDownList("ddlMonth", ViewBag.ddlMonth != null ? (ViewBag.ddlMonth as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "form-control", @style = "width:165px;" })
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label class="col-sm-2 control-label">日</label>
-                    <div class="col-sm-10">
-                        @Html.DropDownList("ddlDay", ViewBag.ddlDay != null ? (ViewBag.ddlDay as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "form-control", @style = "width:165px;" })
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label class="col-sm-2 control-label">時間</label>
-                    <div class="col-sm-10">
-                        <table>
-                            <tr>
-                                <td>
-                                    @Html.DropDownList("ddlHour", ViewBag.ddlHour != null ? (ViewBag.ddlHour as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "form-control" })
-                                </td>
-                                <td>
-                                    <div class="col-sm-1" style="text-align: center; margin: 5px 0 5px 0;">:</div>
-                                </td>
-                                <td>
-                                    @Html.DropDownList("ddlMinute", ViewBag.ddlMinute != null ? (ViewBag.ddlMinute as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "form-control" })
-                                </td>
-                            </tr>
-                        </table>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <div class="col-sm-offset-2 col-sm-10">
-                        <button type="submit" class="btn btn-primary" onclick="showProgressBar();">送出</button>
-                    </div>
-                </div>
-            </div>
-            <br />
         </div>
 
-    <div id="divPanel2" style="display:none; margin-top: 55px;" class="container-fluid">
+        <div class="container-fluid">
+            <div class="form-group ">
+                <label class="col-sm-2 control-label">遁局</label>
+                <div class="col-sm-10">
+                    <table>
+                        <tr>
+                            <td>
+                                @Html.DropDownList("ddlYinYang", ViewBag.ddlYinYang != null ? (ViewBag.ddlYinYang as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "col-sm-2 form-control" })
+                            </td>
+                            <td>
+                                <div class="col-sm-1" style="text-align: center; margin: 1px 0 1px 0;"></div>
+                            </td>
+                            <td>
+                                @Html.DropDownList("ddlBureauNumber", ViewBag.ddlBureauNumber != null ? (ViewBag.ddlBureauNumber as List<SelectListItem>) : new List<SelectListItem>(), new { @class = " col-sm-2 form-control" })
+                            </td>
+                            <td>&nbsp;局
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="inputPassword3" class="col-sm-2 control-label">年</label>
+                <div class="col-sm-10">
+                    @Html.DropDownList("ddlYear", ViewBag.ddlYear != null ? (ViewBag.ddlYear as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "form-control", @style = "width:165px;" })
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-2 control-label">月</label>
+                <div class="col-sm-10">
+                    @Html.DropDownList("ddlMonth", ViewBag.ddlMonth != null ? (ViewBag.ddlMonth as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "form-control", @style = "width:165px;" })
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-2 control-label">日</label>
+                <div class="col-sm-10">
+                    @Html.DropDownList("ddlDay", ViewBag.ddlDay != null ? (ViewBag.ddlDay as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "form-control", @style = "width:165px;" })
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-sm-2 control-label">時間</label>
+                <div class="col-sm-10">
+                    <table>
+                        <tr>
+                            <td>
+                                @Html.DropDownList("ddlHour", ViewBag.ddlHour != null ? (ViewBag.ddlHour as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "form-control" })
+                            </td>
+                            <td>
+                                <div class="col-sm-1" style="text-align: center; margin: 5px 0 5px 0;">:</div>
+                            </td>
+                            <td>
+                                @Html.DropDownList("ddlMinute", ViewBag.ddlMinute != null ? (ViewBag.ddlMinute as List<SelectListItem>) : new List<SelectListItem>(), new { @class = "form-control" })
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="col-sm-offset-2 col-sm-10">
+                    <button type="submit" class="btn btn-primary" onclick="showProgressBar();">送出</button>
+                </div>
+            </div>
+        </div>
+        <br />
+    </div>
+
+    <div id="divPanel2" style="display: none; margin-top: 55px;" class="container-fluid">
         @Html.Raw("<label class='control-label' style='font-size:14px;'>" + (Model.ddlYinYang == "1" ? "陽" : "陰") + (Model.ddlBureauNumber ?? string.Empty) + "局</label>")
         @Html.Label("CustData", Model.CustData ?? string.Empty, new { @class = "control-label", @style = "font-size:14px;" })
         <input type="button" id="ResetBtn" value="重新輸入資料" style="margin-top: 5px;" />
@@ -110,10 +109,18 @@
         <div>
             <table class="table" border="1" style="border-color: black;">
                 <tr>
-                    <td style="border-color: black; text-align: center;"><h4 style="font-weight:bold;">分</h4></td>
-                    <td style="border-color: black; text-align: center;"><h4 style="font-weight:bold;">日</h4></td>
-                    <td style="border-color: black; text-align: center;"><h4 style="font-weight:bold;">月</h4></td>
-                    <td style="border-color: black; text-align: center;"><h4 style="font-weight:bold;">年</h4></td>
+                    <td style="border-color: black; text-align: center;">
+                        <h4 style="font-weight: bold;">分</h4>
+                    </td>
+                    <td style="border-color: black; text-align: center;">
+                        <h4 style="font-weight: bold;">日</h4>
+                    </td>
+                    <td style="border-color: black; text-align: center;">
+                        <h4 style="font-weight: bold;">月</h4>
+                    </td>
+                    <td style="border-color: black; text-align: center;">
+                        <h4 style="font-weight: bold;">年</h4>
+                    </td>
                 </tr>
                 <tr>
                     <td style="border-color: black; text-align: center;">
@@ -148,8 +155,8 @@
                 <tr>
                     <td style="border-color: black; text-align: center;"></td>
                     <!-------------------- 四 -------------------->
-                    <td style="border-color: black; text-align: center;">
-                        <table style="width:100%">
+                    <td style="border-color: black; text-align: center;cursor:pointer;" data-toggle="modal" data-target="#myModal">
+                        <table style="width: 100%">
                             <tr>
                                 <td>
                                     @Html.Label("LabelEightGod4", Model.LabelEightGod4 ?? string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })
@@ -165,8 +172,9 @@
                                 <td></td>
                                 <td>
                                     @*<div>杜</div>*@
-                                    <label class="control-label" style="visibility:hidden;">無<br />無</label>
-                                    
+                                    <label class="control-label" style="visibility: hidden;">無<br />
+                                        無</label>
+
                                 </td>
                                 <td></td>
                             </tr>
@@ -184,8 +192,8 @@
                         </table>
                     </td>
                     <!-------------------- 九 -------------------->
-                    <td style="border-color: black; text-align: center;">
-                        <table style="width:100%">
+                    <td style="border-color: black; text-align: center;cursor:pointer;" data-toggle="modal" data-target="#myModal">
+                        <table style="width: 100%">
                             <tr>
                                 <td>
                                     @Html.Label("LabelEightGod9", Model.LabelEightGod9 ?? string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })
@@ -198,16 +206,13 @@
                                 </td>
                             </tr>
                             <tr>
-                                <td>
-                                    
-                                </td>
+                                <td></td>
                                 <td>
                                     @*<div>景</div>*@
-                                    <label class="control-label" style="visibility:hidden;">無<br />無</label>
+                                    <label class="control-label" style="visibility: hidden;">無<br />
+                                        無</label>
                                 </td>
-                                <td>
-                                    
-                                </td>
+                                <td></td>
                             </tr>
                             <tr>
                                 <td>
@@ -223,8 +228,8 @@
                         </table>
                     </td>
                     <!-------------------- 二 -------------------->
-                    <td style="border-color: black; text-align: center;">
-                        <table style="width:100%">
+                    <td style="border-color: black; text-align: center;cursor:pointer;" data-toggle="modal" data-target="#myModal">
+                        <table style="width: 100%">
                             <tr>
                                 <td>
                                     @Html.Label("LabelEightGod2", Model.LabelEightGod2 ?? string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })
@@ -240,7 +245,8 @@
                                 <td></td>
                                 <td>
                                     @*<div>死</div>*@
-                                    <label class="control-label" style="visibility:hidden;">無<br />無</label>
+                                    <label class="control-label" style="visibility: hidden;">無<br />
+                                        無</label>
                                 </td>
                                 <td></td>
                             </tr>
@@ -260,10 +266,11 @@
                     <td style="border-color: black; text-align: center;"></td>
                 </tr>
                 <tr>
-                    <td style="border-color: black; text-align: center;vertical-align: middle;">東<br />方</td>
+                    <td style="border-color: black; text-align: center; vertical-align: middle;">東<br />
+                        方</td>
                     <!-------------------- 三 -------------------->
-                    <td style="border-color: black; text-align: center;">
-                        <table style="width:100%">
+                    <td style="border-color: black; text-align: center;cursor:pointer;" data-toggle="modal" data-target="#myModal">
+                        <table style="width: 100%">
                             <tr>
                                 <td>
                                     @Html.Label("LabelEightGod3", Model.LabelEightGod3 ?? string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })
@@ -279,7 +286,8 @@
                                 <td></td>
                                 <td>
                                     @*<div>傷</div>*@
-                                    <label class="control-label" style="visibility:hidden;">無<br />無</label>
+                                    <label class="control-label" style="visibility: hidden;">無<br />
+                                        無</label>
                                 </td>
                                 <td></td>
                             </tr>
@@ -298,8 +306,8 @@
                     </td>
                     <!-------------------- 五 -------------------->
                     <td style="border-color: black; text-align: center;">
-                        <table style="width:100%">
-                            
+                        <table style="width: 100%">
+
                             <tr>
                                 <td>
                                     @Html.Raw("<label class='control-label' style='font-size:12px;'>符<br />:<br />" + (!string.IsNullOrEmpty(Model.LabelZhiFu) ? Model.LabelZhiFu.Substring(0, 1) + "<br />" + Model.LabelZhiFu.Substring(1, 1) : string.Empty) + "</label>")
@@ -325,8 +333,8 @@
                         </table>
                     </td>
                     <!-------------------- 七 -------------------->
-                    <td style="border-color: black; text-align: center;">
-                        <table style="width:100%">
+                    <td style="border-color: black; text-align: center;cursor:pointer;" data-toggle="modal" data-target="#myModal">
+                        <table style="width: 100%">
                             <tr>
                                 <td>
                                     @Html.Label("LabelEightGod7", Model.LabelEightGod7 ?? string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })
@@ -342,7 +350,8 @@
                                 <td></td>
                                 <td>
                                     @*<div>驚</div>*@
-                                    <label class="control-label" style="visibility:hidden;">無<br />無</label>
+                                    <label class="control-label" style="visibility: hidden;">無<br />
+                                        無</label>
                                 </td>
                                 <td></td>
                             </tr>
@@ -359,13 +368,14 @@
                             </tr>
                         </table>
                     </td>
-                    <td style="border-color: black; text-align: center;vertical-align: middle;">西<br />方</td>
+                    <td style="border-color: black; text-align: center; vertical-align: middle;">西<br />
+                        方</td>
                 </tr>
                 <tr>
                     <td style="border-color: black; text-align: center;"></td>
                     <!-------------------- 八 -------------------->
-                    <td style="border-color: black; text-align: center;">
-                        <table style="width:100%">
+                    <td style="border-color: black; text-align: center;cursor:pointer;" data-toggle="modal" data-target="#myModal">
+                        <table style="width: 100%">
                             <tr>
                                 <td>
                                     @Html.Label("LabelEightGod8", Model.LabelEightGod8 ?? string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })
@@ -381,7 +391,8 @@
                                 <td></td>
                                 <td>
                                     @*<div>生</div>*@
-                                    <label class="control-label" style="visibility:hidden;">無<br />無</label>
+                                    <label class="control-label" style="visibility: hidden;">無<br />
+                                        無</label>
                                 </td>
                                 <td></td>
                             </tr>
@@ -399,8 +410,8 @@
                         </table>
                     </td>
                     <!-------------------- 一 -------------------->
-                    <td style="border-color: black; text-align: center;">
-                        <table style="width:100%">
+                    <td style="border-color: black; text-align: center;cursor:pointer;" data-toggle="modal" data-target="#myModal">
+                        <table style="width: 100%">
                             <tr>
                                 <td>
                                     @Html.Label("LabelEightGod1", Model.LabelEightGod1 ?? string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })
@@ -416,7 +427,8 @@
                                 <td></td>
                                 <td>
                                     @*<div>休</div>*@
-                                    <label class="control-label" style="visibility:hidden;">無<br />無</label>
+                                    <label class="control-label" style="visibility: hidden;">無<br />
+                                        無</label>
                                 </td>
                                 <td></td>
                             </tr>
@@ -434,8 +446,8 @@
                         </table>
                     </td>
                     <!-------------------- 六 -------------------->
-                    <td style="border-color: black; text-align: center;">
-                        <table style="width:100%">
+                    <td style="border-color: black; text-align: center;cursor:pointer;" data-toggle="modal" data-target="#myModal">
+                        <table style="width: 100%">
                             <tr>
                                 <td>
                                     @Html.Label("LabelEightGod6", Model.LabelEightGod6 ?? string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })
@@ -451,7 +463,8 @@
                                 <td></td>
                                 <td>
                                     @*<div>開</div>*@
-                                    <label class="control-label" style="visibility:hidden;">無<br />無</label>
+                                    <label class="control-label" style="visibility: hidden;">無<br />
+                                        無</label>
                                 </td>
                                 <td></td>
                             </tr>
@@ -481,6 +494,48 @@
         </div>
         <br />
     </div>
-    @*</div>*@
 }
+
+<!-- Modal -->
+<div id="myModal" class="modal fade" role="dialog">
+  <div class="modal-dialog">
+
+    <!-- Modal content-->
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+        <h4 class="modal-title"><label>宮位</label></h4>
+      </div>
+      <div class="modal-body">
+        <table  class="table" border="1" style="border-color: black;font-size:14px;">
+            <tr>
+                <td>1</td>
+                <td>2</td>
+                <td>3</td>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>2</td>
+                <td>3</td>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>2</td>
+                <td>3</td>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>2</td>
+                <td>3</td>
+            </tr>
+        </table>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">關閉</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
 @Html.Raw(ViewBag.message2)
