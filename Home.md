@@ -23,6 +23,29 @@
             $('#divPanel1').show();
             $('#divPanel2').hide();
         });
+
+        $("td[id^='td']").click(function () {
+            var id = $(this).attr('id');
+            id = id.substring(2, 3);
+            //宮位
+            var currentPalace = $('#LabelPalace' + id).text();
+            $('#LabelPalaceHeader').text(currentPalace + '宮');
+            //地盤
+            var currentDPlate = $('#LabelDPlate' + id).text();
+            $('#LabelDPlateBody').text(currentDPlate);
+            //八神
+            var currentEightGod = $('#hfLabelEightGod' + id).val();
+            $('#LabelEightGodBody').text(currentEightGod);
+            //天盤
+            var currentTPlate = $('#LabelTPlate' + id).text();
+            $('#LabelTPlateBody').text(currentTPlate);
+            //八門
+            var currentEightDoor = $('#LabelEightDoor' + id).text();
+            $('#LabelEightDoorBody').text(currentEightDoor + '門');
+            //九星
+            var cureentNineStar = $('#LabelNineStar' + id).text();
+            $('#LabelNineStarBody').text('天' + cureentNineStar);
+        });
     });
 </script>
 
@@ -50,7 +73,8 @@
                             <td>
                                 @Html.DropDownList("ddlBureauNumber", ViewBag.ddlBureauNumber != null ? (ViewBag.ddlBureauNumber as List<SelectListItem>) : new List<SelectListItem>(), new { @class = " col-sm-2 form-control" })
                             </td>
-                            <td>&nbsp;局
+                            <td>
+                                &nbsp;局
                             </td>
                         </tr>
                     </table>
@@ -155,110 +179,119 @@
                 <tr>
                     <td style="border-color: black; text-align: center;"></td>
                     <!-------------------- 四 -------------------->
-                    <td style="border-color: black; text-align: center;cursor:pointer;" data-toggle="modal" data-target="#myModal">
+                    <td style="border-color: black; text-align: center;cursor:pointer;" data-toggle="modal" data-target="#myModal" id="td4">
                         <table style="width: 100%">
                             <tr>
                                 <td>
-                                    @Html.Label("LabelEightGod4", Model.LabelEightGod4 ?? string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })
+                                    @Html.Label("LabelEightGod4", !string.IsNullOrEmpty(Model.LabelEightGod4) ? Model.LabelEightGod4.Substring(1, 1) : string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })
+                                    <input type="hidden" id="hfLabelEightGod4" value="@(Model.LabelEightGod4 ?? string.Empty)" />
                                 </td>
                                 <td>
-                                    @Html.Label("LabelTPlate4", Model.LabelTPlate4 ?? string.Empty, new { @class = "control-label", @style = (!string.IsNullOrEmpty(Model.LabelTPlate4) && Model.LabelTPlate4.Length > 1) ? "font-weight: normal;font-size:12px;" : "font-weight: normal;" })
+                                    @Html.Label("LabelTPlate4", Model.LabelTPlate4 ?? string.Empty, new { @id = "LabelTPlate4", @class = "control-label", @style = (!string.IsNullOrEmpty(Model.LabelTPlate4) && Model.LabelTPlate4.Length > 1) ? "font-weight: normal;font-size:12px;" : "font-weight: normal;" })
                                 </td>
                                 <td>
-                                    <label class="control-label" style="font-weight: normal;">巽</label>
+                                    <label class="control-label" style="font-weight: normal;" id="LabelPalace4">巽</label>
                                 </td>
                             </tr>
                             <tr>
                                 <td></td>
                                 <td>
                                     @*<div>杜</div>*@
-                                    <label class="control-label" style="visibility: hidden;">無<br />
-                                        無</label>
+                                    <label class="control-label" style="visibility: hidden;">
+                                        無<br />
+                                        無
+                                    </label>
 
                                 </td>
                                 <td></td>
                             </tr>
                             <tr>
                                 <td>
-                                    @Html.Label("LabelEightDoor4", Model.LabelEightDoor4 ?? string.Empty, new { @class = "control-label" })
+                                    @Html.Label("LabelEightDoor4", Model.LabelEightDoor4 ?? string.Empty, new { @id = "LabelEightDoor4", @class = "control-label" })
                                 </td>
                                 <td>
-                                    @Html.Label("LabelDPlate4", Model.LabelDPlate4 ?? string.Empty, new { @class = "control-label", @style = (!string.IsNullOrEmpty(Model.LabelDPlate4) && Model.LabelDPlate4.Length > 1) ? "font-weight: normal;font-size:12px;" : "font-weight: normal;" })
+                                    @Html.Label("LabelDPlate4", Model.LabelDPlate4 ?? string.Empty, new { @id = "LabelDPlate4", @class = "control-label", @style = (!string.IsNullOrEmpty(Model.LabelDPlate4) && Model.LabelDPlate4.Length > 1) ? "font-weight: normal;font-size:12px;" : "font-weight: normal;" })
                                 </td>
                                 <td>
-                                    @Html.Label("LabelNineStar4", Model.LabelNineStar4 ?? string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })
+                                    @Html.Label("LabelNineStar4", Model.LabelNineStar4 ?? string.Empty, new { @id = "LabelNineStar4", @class = "control-label", @style = "font-weight: normal;" })
                                 </td>
                             </tr>
                         </table>
                     </td>
                     <!-------------------- 九 -------------------->
-                    <td style="border-color: black; text-align: center;cursor:pointer;" data-toggle="modal" data-target="#myModal">
+                    <td style="border-color: black; text-align: center;cursor:pointer;" data-toggle="modal" data-target="#myModal" id="td9">
                         <table style="width: 100%">
                             <tr>
                                 <td>
-                                    @Html.Label("LabelEightGod9", Model.LabelEightGod9 ?? string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })
+                                    @Html.Label("LabelEightGod9", !string.IsNullOrEmpty(Model.LabelEightGod9) ? Model.LabelEightGod9.Substring(1, 1) : string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })
+                                    <input type="hidden" id="hfLabelEightGod9" value="@(Model.LabelEightGod9 ?? string.Empty)" />
                                 </td>
                                 <td>
-                                    @Html.Label("LabelTPlate9", Model.LabelTPlate9 ?? string.Empty, new { @class = "control-label", @style = (!string.IsNullOrEmpty(Model.LabelTPlate9) && Model.LabelTPlate9.Length > 1) ? "font-weight: normal;font-size:12px;" : "font-weight: normal;" })
+                                    @Html.Label("LabelTPlate9", Model.LabelTPlate9 ?? string.Empty, new { @id = "LabelTPlate9", @class = "control-label", @style = (!string.IsNullOrEmpty(Model.LabelTPlate9) && Model.LabelTPlate9.Length > 1) ? "font-weight: normal;font-size:12px;" : "font-weight: normal;" })
                                 </td>
                                 <td>
-                                    <label class="control-label" style="font-weight: normal;">離</label>
+                                    <label class="control-label" style="font-weight: normal;" id="LabelPalace9">離</label>
                                 </td>
                             </tr>
                             <tr>
                                 <td></td>
                                 <td>
                                     @*<div>景</div>*@
-                                    <label class="control-label" style="visibility: hidden;">無<br />
-                                        無</label>
+                                    <label class="control-label" style="visibility: hidden;">
+                                        無<br />
+                                        無
+                                    </label>
                                 </td>
                                 <td></td>
                             </tr>
                             <tr>
                                 <td>
-                                    @Html.Label("LabelEightDoor9", Model.LabelEightDoor9 ?? string.Empty, new { @class = "control-label" })
+                                    @Html.Label("LabelEightDoor9", Model.LabelEightDoor9 ?? string.Empty, new { @id = "LabelEightDoor9", @class = "control-label" })
                                 </td>
                                 <td>
-                                    @Html.Label("LabelDPlate9", Model.LabelDPlate9 ?? string.Empty, new { @class = "control-label", @style = (!string.IsNullOrEmpty(Model.LabelDPlate9) && Model.LabelDPlate9.Length > 1) ? "font-weight: normal;font-size:12px;" : "font-weight: normal;" })
+                                    @Html.Label("LabelDPlate9", Model.LabelDPlate9 ?? string.Empty, new { @id = "LabelDPlate9", @class = "control-label", @style = (!string.IsNullOrEmpty(Model.LabelDPlate9) && Model.LabelDPlate9.Length > 1) ? "font-weight: normal;font-size:12px;" : "font-weight: normal;" })
                                 </td>
                                 <td>
-                                    @Html.Label("LabelNineStar9", Model.LabelNineStar9 ?? string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })
+                                    @Html.Label("LabelNineStar9", Model.LabelNineStar9 ?? string.Empty, new { @id = "LabelNineStar9", @class = "control-label", @style = "font-weight: normal;" })
                                 </td>
                             </tr>
                         </table>
                     </td>
                     <!-------------------- 二 -------------------->
-                    <td style="border-color: black; text-align: center;cursor:pointer;" data-toggle="modal" data-target="#myModal">
+                    <td style="border-color: black; text-align: center;cursor:pointer;" data-toggle="modal" data-target="#myModal" id="td2">
                         <table style="width: 100%">
                             <tr>
                                 <td>
-                                    @Html.Label("LabelEightGod2", Model.LabelEightGod2 ?? string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })
+                                    @Html.Label("LabelEightGod2", !string.IsNullOrEmpty(Model.LabelEightGod2) ? Model.LabelEightGod2.Substring(1, 1) : string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })
+                                    <input type="hidden" id="hfLabelEightGod2" value="@(Model.LabelEightGod2 ?? string.Empty)" />
                                 </td>
                                 <td>
-                                    @Html.Label("LabelTPlate2", Model.LabelTPlate2 ?? string.Empty, new { @class = "control-label", @style = (!string.IsNullOrEmpty(Model.LabelTPlate2) && Model.LabelTPlate2.Length > 1) ? "font-weight: normal;font-size:12px;" : "font-weight: normal;" })
+                                    @Html.Label("LabelTPlate2", Model.LabelTPlate2 ?? string.Empty, new { @id = "LabelTPlate2", @class = "control-label", @style = (!string.IsNullOrEmpty(Model.LabelTPlate2) && Model.LabelTPlate2.Length > 1) ? "font-weight: normal;font-size:12px;" : "font-weight: normal;" })
                                 </td>
                                 <td>
-                                    <label class="control-label" style="font-weight: normal;">坤</label>
+                                    <label class="control-label" style="font-weight: normal;" id="LabelPalace2">坤</label>
                                 </td>
                             </tr>
                             <tr>
                                 <td></td>
                                 <td>
                                     @*<div>死</div>*@
-                                    <label class="control-label" style="visibility: hidden;">無<br />
-                                        無</label>
+                                    <label class="control-label" style="visibility: hidden;">
+                                        無<br />
+                                        無
+                                    </label>
                                 </td>
                                 <td></td>
                             </tr>
                             <tr>
                                 <td>
-                                    @Html.Label("LabelEightDoor2", Model.LabelEightDoor2 ?? string.Empty, new { @class = "control-label" })
+                                    @Html.Label("LabelEightDoor2", Model.LabelEightDoor2 ?? string.Empty, new { @id = "LabelEightDoor2", @class = "control-label" })
                                 </td>
                                 <td>
-                                    @Html.Label("LabelDPlate2", Model.LabelDPlate2 ?? string.Empty, new { @class = "control-label", @style = (!string.IsNullOrEmpty(Model.LabelDPlate2) && Model.LabelDPlate2.Length > 1) ? "font-weight: normal;font-size:12px;" : "font-weight: normal;" })
+                                    @Html.Label("LabelDPlate2", Model.LabelDPlate2 ?? string.Empty, new { @id = "LabelDPlate2", @class = "control-label", @style = (!string.IsNullOrEmpty(Model.LabelDPlate2) && Model.LabelDPlate2.Length > 1) ? "font-weight: normal;font-size:12px;" : "font-weight: normal;" })
                                 </td>
                                 <td>
-                                    @Html.Label("LabelNineStar2", Model.LabelNineStar2 ?? string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })
+                                    @Html.Label("LabelNineStar2", Model.LabelNineStar2 ?? string.Empty, new { @id = "LabelNineStar2", @class = "control-label", @style = "font-weight: normal;" })
                                 </td>
                             </tr>
                         </table>
@@ -266,40 +299,45 @@
                     <td style="border-color: black; text-align: center;"></td>
                 </tr>
                 <tr>
-                    <td style="border-color: black; text-align: center; vertical-align: middle;">東<br />
-                        方</td>
+                    <td style="border-color: black; text-align: center; vertical-align: middle;">
+                        東<br />
+                        方
+                    </td>
                     <!-------------------- 三 -------------------->
-                    <td style="border-color: black; text-align: center;cursor:pointer;" data-toggle="modal" data-target="#myModal">
+                    <td style="border-color: black; text-align: center;cursor:pointer;" data-toggle="modal" data-target="#myModal" id="td3">
                         <table style="width: 100%">
                             <tr>
                                 <td>
-                                    @Html.Label("LabelEightGod3", Model.LabelEightGod3 ?? string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })
+                                    @Html.Label("LabelEightGod3", !string.IsNullOrEmpty(Model.LabelEightGod3) ? Model.LabelEightGod3.Substring(1, 1) : string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })
+                                    <input type="hidden" id="hfLabelEightGod3" value="@(Model.LabelEightGod3 ?? string.Empty)" />
                                 </td>
                                 <td>
-                                    @Html.Label("LabelTPlate3", Model.LabelTPlate3 ?? string.Empty, new { @class = "control-label", @style = (!string.IsNullOrEmpty(Model.LabelTPlate3) && Model.LabelTPlate3.Length > 1) ? "font-weight: normal;font-size:12px;" : "font-weight: normal;" })
+                                    @Html.Label("LabelTPlate3", Model.LabelTPlate3 ?? string.Empty, new { @id = "LabelTPlate3", @class = "control-label", @style = (!string.IsNullOrEmpty(Model.LabelTPlate3) && Model.LabelTPlate3.Length > 1) ? "font-weight: normal;font-size:12px;" : "font-weight: normal;" })
                                 </td>
                                 <td>
-                                    <label class="control-label" style="font-weight: normal;">震</label>
+                                    <label class="control-label" style="font-weight: normal;" id="LabelPalace3">震</label>
                                 </td>
                             </tr>
                             <tr>
                                 <td></td>
                                 <td>
                                     @*<div>傷</div>*@
-                                    <label class="control-label" style="visibility: hidden;">無<br />
-                                        無</label>
+                                    <label class="control-label" style="visibility: hidden;">
+                                        無<br />
+                                        無
+                                    </label>
                                 </td>
                                 <td></td>
                             </tr>
                             <tr>
                                 <td>
-                                    @Html.Label("LabelEightDoor3", Model.LabelEightDoor3 ?? string.Empty, new { @class = "control-label" })
+                                    @Html.Label("LabelEightDoor3", Model.LabelEightDoor3 ?? string.Empty, new { @id = "LabelEightDoor3", @class = "control-label" })
                                 </td>
                                 <td>
-                                    @Html.Label("LabelDPlate3", Model.LabelDPlate3 ?? string.Empty, new { @class = "control-label", @style = (!string.IsNullOrEmpty(Model.LabelDPlate3) && Model.LabelDPlate3.Length > 1) ? "font-weight: normal;font-size:12px;" : "font-weight: normal;" })
+                                    @Html.Label("LabelDPlate3", Model.LabelDPlate3 ?? string.Empty, new { @id = "LabelDPlate3", @class = "control-label", @style = (!string.IsNullOrEmpty(Model.LabelDPlate3) && Model.LabelDPlate3.Length > 1) ? "font-weight: normal;font-size:12px;" : "font-weight: normal;" })
                                 </td>
                                 <td>
-                                    @Html.Label("LabelNineStar3", Model.LabelNineStar3 ?? string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })
+                                    @Html.Label("LabelNineStar3", Model.LabelNineStar3 ?? string.Empty, new { @id = "LabelNineStar3", @class = "control-label", @style = "font-weight: normal;" })
                                 </td>
                             </tr>
                         </table>
@@ -333,150 +371,164 @@
                         </table>
                     </td>
                     <!-------------------- 七 -------------------->
-                    <td style="border-color: black; text-align: center;cursor:pointer;" data-toggle="modal" data-target="#myModal">
+                    <td style="border-color: black; text-align: center;cursor:pointer;" data-toggle="modal" data-target="#myModal" id="td7">
                         <table style="width: 100%">
                             <tr>
                                 <td>
-                                    @Html.Label("LabelEightGod7", Model.LabelEightGod7 ?? string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })
+                                    @Html.Label("LabelEightGod7", !string.IsNullOrEmpty(Model.LabelEightGod7) ? Model.LabelEightGod7.Substring(1, 1) : string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })
+                                    <input type="hidden" id="hfLabelEightGod7" value="@(Model.LabelEightGod7 ?? string.Empty)" />
                                 </td>
                                 <td>
-                                    @Html.Label("LabelTPlate7", Model.LabelTPlate7 ?? string.Empty, new { @class = "control-label", @style = (!string.IsNullOrEmpty(Model.LabelTPlate7) && Model.LabelTPlate7.Length > 1) ? "font-weight: normal;font-size:12px;" : "font-weight: normal;" })
+                                    @Html.Label("LabelTPlate7", Model.LabelTPlate7 ?? string.Empty, new { @id = "LabelTPlate7", @class = "control-label", @style = (!string.IsNullOrEmpty(Model.LabelTPlate7) && Model.LabelTPlate7.Length > 1) ? "font-weight: normal;font-size:12px;" : "font-weight: normal;" })
                                 </td>
                                 <td>
-                                    <label class="control-label" style="font-weight: normal;">兌</label>
+                                    <label class="control-label" style="font-weight: normal;" id="LabelPalace7">兌</label>
                                 </td>
                             </tr>
                             <tr>
                                 <td></td>
                                 <td>
                                     @*<div>驚</div>*@
-                                    <label class="control-label" style="visibility: hidden;">無<br />
-                                        無</label>
+                                    <label class="control-label" style="visibility: hidden;">
+                                        無<br />
+                                        無
+                                    </label>
                                 </td>
                                 <td></td>
                             </tr>
                             <tr>
                                 <td>
-                                    @Html.Label("LabelEightDoor7", Model.LabelEightDoor7 ?? string.Empty, new { @class = "control-label" })
+                                    @Html.Label("LabelEightDoor7", Model.LabelEightDoor7 ?? string.Empty, new { @id = "LabelEightDoor7", @class = "control-label" })
                                 </td>
                                 <td>
-                                    @Html.Label("LabelDPlate7", Model.LabelDPlate7 ?? string.Empty, new { @class = "control-label", @style = (!string.IsNullOrEmpty(Model.LabelDPlate7) && Model.LabelDPlate7.Length > 1) ? "font-weight: normal;font-size:12px;" : "font-weight: normal;" })
+                                    @Html.Label("LabelDPlate7", Model.LabelDPlate7 ?? string.Empty, new { @id = "LabelDPlate7", @class = "control-label", @style = (!string.IsNullOrEmpty(Model.LabelDPlate7) && Model.LabelDPlate7.Length > 1) ? "font-weight: normal;font-size:12px;" : "font-weight: normal;" })
                                 </td>
                                 <td>
-                                    @Html.Label("LabelNineStar7", Model.LabelNineStar7 ?? string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })
+                                    @Html.Label("LabelNineStar7", Model.LabelNineStar7 ?? string.Empty, new { @id = "LabelNineStar7", @class = "control-label", @style = "font-weight: normal;" })
                                 </td>
                             </tr>
                         </table>
                     </td>
-                    <td style="border-color: black; text-align: center; vertical-align: middle;">西<br />
-                        方</td>
+                    <td style="border-color: black; text-align: center; vertical-align: middle;">
+                        西<br />
+                        方
+                    </td>
                 </tr>
                 <tr>
                     <td style="border-color: black; text-align: center;"></td>
                     <!-------------------- 八 -------------------->
-                    <td style="border-color: black; text-align: center;cursor:pointer;" data-toggle="modal" data-target="#myModal">
+                    <td style="border-color: black; text-align: center;cursor:pointer;" data-toggle="modal" data-target="#myModal" id="td8">
                         <table style="width: 100%">
                             <tr>
                                 <td>
-                                    @Html.Label("LabelEightGod8", Model.LabelEightGod8 ?? string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })
+                                    @Html.Label("LabelEightGod8", !string.IsNullOrEmpty(Model.LabelEightGod8) ? Model.LabelEightGod8.Substring(1, 1) : string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })
+                                    <input type="hidden" id="hfLabelEightGod8" value="@(Model.LabelEightGod8 ?? string.Empty)" />
                                 </td>
                                 <td>
-                                    @Html.Label("LabelTPlate8", Model.LabelTPlate8 ?? string.Empty, new { @class = "control-label", @style = (!string.IsNullOrEmpty(Model.LabelTPlate8) && Model.LabelTPlate8.Length > 1) ? "font-weight: normal;font-size:12px;" : "font-weight: normal;" })
+                                    @Html.Label("LabelTPlate8", Model.LabelTPlate8 ?? string.Empty, new { @id = "LabelTPlate8", @class = "control-label", @style = (!string.IsNullOrEmpty(Model.LabelTPlate8) && Model.LabelTPlate8.Length > 1) ? "font-weight: normal;font-size:12px;" : "font-weight: normal;" })
                                 </td>
                                 <td>
-                                    <label class="control-label" style="font-weight: normal;">艮</label>
+                                    <label class="control-label" style="font-weight: normal;" id="LabelPalace8">艮</label>
                                 </td>
                             </tr>
                             <tr>
                                 <td></td>
                                 <td>
                                     @*<div>生</div>*@
-                                    <label class="control-label" style="visibility: hidden;">無<br />
-                                        無</label>
+                                    <label class="control-label" style="visibility: hidden;">
+                                        無<br />
+                                        無
+                                    </label>
                                 </td>
                                 <td></td>
                             </tr>
                             <tr>
                                 <td>
-                                    @Html.Label("LabelEightDoor8", Model.LabelEightDoor8 ?? string.Empty, new { @class = "control-label" })
+                                    @Html.Label("LabelEightDoor8", Model.LabelEightDoor8 ?? string.Empty, new { @id = "LabelEightDoor8", @class = "control-label" })
                                 </td>
                                 <td>
-                                    @Html.Label("LabelDPlate8", Model.LabelDPlate8 ?? string.Empty, new { @class = "control-label", @style = (!string.IsNullOrEmpty(Model.LabelDPlate8) && Model.LabelDPlate8.Length > 1) ? "font-weight: normal;font-size:12px;" : "font-weight: normal;" })
+                                    @Html.Label("LabelDPlate8", Model.LabelDPlate8 ?? string.Empty, new { @id = "LabelDPlate8", @class = "control-label", @style = (!string.IsNullOrEmpty(Model.LabelDPlate8) && Model.LabelDPlate8.Length > 1) ? "font-weight: normal;font-size:12px;" : "font-weight: normal;" })
                                 </td>
                                 <td>
-                                    @Html.Label("LabelNineStar8", Model.LabelNineStar8 ?? string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })
+                                    @Html.Label("LabelNineStar8", Model.LabelNineStar8 ?? string.Empty, new { @id = "LabelNineStar8", @class = "control-label", @style = "font-weight: normal;" })
                                 </td>
                             </tr>
                         </table>
                     </td>
                     <!-------------------- 一 -------------------->
-                    <td style="border-color: black; text-align: center;cursor:pointer;" data-toggle="modal" data-target="#myModal">
+                    <td style="border-color: black; text-align: center;cursor:pointer;" data-toggle="modal" data-target="#myModal" id="td1">
                         <table style="width: 100%">
                             <tr>
                                 <td>
-                                    @Html.Label("LabelEightGod1", Model.LabelEightGod1 ?? string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })
+                                    @Html.Label("LabelEightGod1", !string.IsNullOrEmpty(Model.LabelEightGod1) ? Model.LabelEightGod1.Substring(1, 1) : string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })
+                                    <input type="hidden" id="hfLabelEightGod1" value="@(Model.LabelEightGod1 ?? string.Empty)" />
                                 </td>
                                 <td>
-                                    @Html.Label("LabelTPlate1", Model.LabelTPlate1 ?? string.Empty, new { @class = "control-label", @style = (!string.IsNullOrEmpty(Model.LabelTPlate1) && Model.LabelTPlate1.Length > 1) ? "font-weight: normal;font-size:12px;" : "font-weight: normal;" })
+                                    @Html.Label("LabelTPlate1", Model.LabelTPlate1 ?? string.Empty, new { @id = "LabelTPlate1", @class = "control-label", @style = (!string.IsNullOrEmpty(Model.LabelTPlate1) && Model.LabelTPlate1.Length > 1) ? "font-weight: normal;font-size:12px;" : "font-weight: normal;" })
                                 </td>
                                 <td>
-                                    <label class="control-label" style="font-weight: normal;">坎</label>
+                                    <label class="control-label" style="font-weight: normal;" id="LabelPalace1">坎</label>
                                 </td>
                             </tr>
                             <tr>
                                 <td></td>
                                 <td>
                                     @*<div>休</div>*@
-                                    <label class="control-label" style="visibility: hidden;">無<br />
-                                        無</label>
+                                    <label class="control-label" style="visibility: hidden;">
+                                        無<br />
+                                        無
+                                    </label>
                                 </td>
                                 <td></td>
                             </tr>
                             <tr>
                                 <td>
-                                    @Html.Label("LabelEightDoor1", Model.LabelEightDoor1 ?? string.Empty, new { @class = "control-label" })
+                                    @Html.Label("LabelEightDoor1", Model.LabelEightDoor1 ?? string.Empty, new { @id = "LabelEightDoor1", @class = "control-label" })
                                 </td>
                                 <td>
-                                    @Html.Label("LabelDPlate1", Model.LabelDPlate1 ?? string.Empty, new { @class = "control-label", @style = (!string.IsNullOrEmpty(Model.LabelDPlate1) && Model.LabelDPlate1.Length > 1) ? "font-weight: normal;font-size:12px;" : "font-weight: normal;" })
+                                    @Html.Label("LabelDPlate1", Model.LabelDPlate1 ?? string.Empty, new { @id = "LabelDPlate1", @class = "control-label", @style = (!string.IsNullOrEmpty(Model.LabelDPlate1) && Model.LabelDPlate1.Length > 1) ? "font-weight: normal;font-size:12px;" : "font-weight: normal;" })
                                 </td>
                                 <td>
-                                    @Html.Label("LabelNineStar1", Model.LabelNineStar1 ?? string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })
+                                    @Html.Label("LabelNineStar1", Model.LabelNineStar1 ?? string.Empty, new { @id = "LabelNineStar1", @class = "control-label", @style = "font-weight: normal;" })
                                 </td>
                             </tr>
                         </table>
                     </td>
                     <!-------------------- 六 -------------------->
-                    <td style="border-color: black; text-align: center;cursor:pointer;" data-toggle="modal" data-target="#myModal">
+                    <td style="border-color: black; text-align: center;cursor:pointer;" data-toggle="modal" data-target="#myModal" id="td6">
                         <table style="width: 100%">
                             <tr>
                                 <td>
-                                    @Html.Label("LabelEightGod6", Model.LabelEightGod6 ?? string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })
+                                    @Html.Label("LabelEightGod6", !string.IsNullOrEmpty(Model.LabelEightGod6) ? Model.LabelEightGod6.Substring(1, 1) : string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })
+                                    <input type="hidden" id="hfLabelEightGod6" value="@(Model.LabelEightGod6 ?? string.Empty)" />
                                 </td>
                                 <td>
-                                    @Html.Label("LabelTPlate6", Model.LabelTPlate6 ?? string.Empty, new { @class = "control-label", @style = (!string.IsNullOrEmpty(Model.LabelTPlate6) && Model.LabelTPlate6.Length > 1) ? "font-weight: normal;font-size:12px;" : "font-weight: normal;" })
+                                    @Html.Label("LabelTPlate6", Model.LabelTPlate6 ?? string.Empty, new { @id = "LabelTPlate6", @class = "control-label", @style = (!string.IsNullOrEmpty(Model.LabelTPlate6) && Model.LabelTPlate6.Length > 1) ? "font-weight: normal;font-size:12px;" : "font-weight: normal;" })
                                 </td>
                                 <td>
-                                    <label class="control-label" style="font-weight: normal;">乾</label>
+                                    <label class="control-label" style="font-weight: normal;" id="LabelPalace6">乾</label>
                                 </td>
                             </tr>
                             <tr>
                                 <td></td>
                                 <td>
                                     @*<div>開</div>*@
-                                    <label class="control-label" style="visibility: hidden;">無<br />
-                                        無</label>
+                                    <label class="control-label" style="visibility: hidden;">
+                                        無<br />
+                                        無
+                                    </label>
                                 </td>
                                 <td></td>
                             </tr>
                             <tr>
                                 <td>
-                                    @Html.Label("LabelEightDoor6", Model.LabelEightDoor6 ?? string.Empty, new { @class = "control-label" })
+                                    @Html.Label("LabelEightDoor6", Model.LabelEightDoor6 ?? string.Empty, new { @id = "LabelEightDoor6", @class = "control-label" })
                                 </td>
                                 <td>
-                                    @Html.Label("LabelDPlate6", Model.LabelDPlate6 ?? string.Empty, new { @class = "control-label", @style = (!string.IsNullOrEmpty(Model.LabelDPlate6) && Model.LabelDPlate6.Length > 1) ? "font-weight: normal;font-size:12px;" : "font-weight: normal;" })
+                                    @Html.Label("LabelDPlate6", Model.LabelDPlate6 ?? string.Empty, new { @id = "LabelDPlate6", @class = "control-label", @style = (!string.IsNullOrEmpty(Model.LabelDPlate6) && Model.LabelDPlate6.Length > 1) ? "font-weight: normal;font-size:12px;" : "font-weight: normal;" })
                                 </td>
                                 <td>
-                                    @Html.Label("LabelNineStar6", Model.LabelNineStar6 ?? string.Empty, new { @class = "control-label", @style = "font-weight: normal;" })
+                                    @Html.Label("LabelNineStar6", Model.LabelNineStar6 ?? string.Empty, new { @id = "LabelNineStar6", @class = "control-label", @style = "font-weight: normal;" })
                                 </td>
                             </tr>
                         </table>
@@ -497,45 +549,28 @@
 }
 
 <!-- Modal -->
-<div id="myModal" class="modal fade" role="dialog">
-  <div class="modal-dialog">
+<div id="myModal" class="modal fade" role="dialog" style="padding-top:65px;">
+    <div class="modal-dialog">
 
-    <!-- Modal content-->
-    <div class="modal-content">
-      <div class="modal-header">
-        <button type="button" class="close" data-dismiss="modal">&times;</button>
-        <h4 class="modal-title"><label>宮位</label></h4>
-      </div>
-      <div class="modal-body">
-        <table  class="table" border="1" style="border-color: black;font-size:14px;">
-            <tr>
-                <td>1</td>
-                <td>2</td>
-                <td>3</td>
-            </tr>
-            <tr>
-                <td>1</td>
-                <td>2</td>
-                <td>3</td>
-            </tr>
-            <tr>
-                <td>1</td>
-                <td>2</td>
-                <td>3</td>
-            </tr>
-            <tr>
-                <td>1</td>
-                <td>2</td>
-                <td>3</td>
-            </tr>
-        </table>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-default" data-dismiss="modal">關閉</button>
-      </div>
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title"><label id="LabelPalaceHeader" class="control-label" style="font-size:20px;"></label></h4>
+            </div>
+            <div class="modal-body">
+                八神：<label id="LabelEightGodBody" class="control-label"></label><br />
+                天盤：<label id="LabelTPlateBody" class="control-label"></label><br />
+                八門：<label id="LabelEightDoorBody" class="control-label"></label><br />
+                地盤：<label id="LabelDPlateBody" class="control-label"></label><br />
+                九星：<label id="LabelNineStarBody" class="control-label"></label><br />
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">關閉</button>
+            </div>
+        </div>
+
     </div>
-
-  </div>
 </div>
 
 @Html.Raw(ViewBag.message2)
