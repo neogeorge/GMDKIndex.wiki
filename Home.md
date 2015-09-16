@@ -45,6 +45,20 @@
             //九星
             var cureentNineStar = $('#LabelNineStar' + id).text();
             $('#LabelNineStarBody').text('天' + cureentNineStar);
+            //吉神
+            var currentGMDKGoodGod = $('#hfLabelGMDKGoodGod' + id).val().substring(0, $('#hfLabelGMDKGoodGod' + id).val().length - 1);
+
+            if (currentGMDKGoodGod == '')
+                currentGMDKGoodGod = '無';
+
+            $('#LabelGMDKGoodGodBody').text(currentGMDKGoodGod);
+            //兇神
+            var currentGMDKBadGod = $('#hfLabelGMDKBadGod' + id).val().substring(0, $('#hfLabelGMDKBadGod' + id).val().length - 1);
+
+            if (currentGMDKBadGod == '')
+                currentGMDKBadGod = '無';
+
+            $('#LabelGMDKBadGodBody').text(currentGMDKBadGod);
         });
     });
 </script>
@@ -165,8 +179,9 @@
         <h3>時盤</h3>
         @Html.Raw("<label class='control-label' style='font-size:16px;'>旬:甲" + (Model.LabelTenDay ?? string.Empty) + "</label>")
         @Html.Raw("<label class='control-label' style='font-size:16px;'>, 符首:" + (Model.LabelFuFirst ?? string.Empty) + "</label>")<br />
-        @Html.Raw("<label class='control-label' style='font-size:16px;'>直使:" + (Model.LabelZhiShih ?? string.Empty) + "</label>")
-        @Html.Raw("<label class='control-label' style='font-size:16px;'>, 直符:" + (Model.LabelZhiFu ?? string.Empty) + "</label>")
+        @Html.Raw("<label class='control-label' style='font-size:16px;'>直使:" + (Model.LabelZhiShi ?? string.Empty) + "</label>")
+        @Html.Raw("<label class='control-label' style='font-size:16px;'>, 直符:" + (Model.LabelZhiFu ?? string.Empty) + "</label>")<br />
+        @Html.Raw((!string.IsNullOrEmpty(Model.LabelGMDKGoodGodOther)) ? "<label class='control-label' style='font-size:16px;'>※" + Model.LabelGMDKGoodGodOther.Substring(0, Model.LabelGMDKGoodGodOther.Length - 1) + "</label>" : "")
         <div>
             <table class="table" border="1" style="border-color: black;">
                 <tr>
@@ -191,6 +206,8 @@
                                 </td>
                                 <td>
                                     <label class="control-label" style="font-weight: normal;" id="LabelPalace4">巽</label>
+                                    <input type="hidden" id="hfLabelGMDKGoodGod4" value="@(Model.LabelGMDKGoodGod4 ?? string.Empty)" />
+                                    <input type="hidden" id="hfLabelGMDKBadGod4" value="@(Model.LabelGMDKBadGod4 ?? string.Empty)" />
                                 </td>
                             </tr>
                             <tr>
@@ -231,6 +248,8 @@
                                 </td>
                                 <td>
                                     <label class="control-label" style="font-weight: normal;" id="LabelPalace9">離</label>
+                                    <input type="hidden" id="hfLabelGMDKGoodGod9" value="@(Model.LabelGMDKGoodGod9 ?? string.Empty)" />
+                                    <input type="hidden" id="hfLabelGMDKBadGod9" value="@(Model.LabelGMDKBadGod9 ?? string.Empty)" />
                                 </td>
                             </tr>
                             <tr>
@@ -270,6 +289,8 @@
                                 </td>
                                 <td>
                                     <label class="control-label" style="font-weight: normal;" id="LabelPalace2">坤</label>
+                                    <input type="hidden" id="hfLabelGMDKGoodGod2" value="@(Model.LabelGMDKGoodGod2 ?? string.Empty)" />
+                                    <input type="hidden" id="hfLabelGMDKBadGod2" value="@(Model.LabelGMDKBadGod2 ?? string.Empty)" />
                                 </td>
                             </tr>
                             <tr>
@@ -316,6 +337,8 @@
                                 </td>
                                 <td>
                                     <label class="control-label" style="font-weight: normal;" id="LabelPalace3">震</label>
+                                    <input type="hidden" id="hfLabelGMDKGoodGod3" value="@(Model.LabelGMDKGoodGod3 ?? string.Empty)" />
+                                    <input type="hidden" id="hfLabelGMDKBadGod3" value="@(Model.LabelGMDKBadGod3 ?? string.Empty)" />
                                 </td>
                             </tr>
                             <tr>
@@ -351,7 +374,7 @@
                                     @Html.Raw("<label class='control-label' style='font-size:12px;text-align:center;'>符<br />:<br />" + (!string.IsNullOrEmpty(Model.LabelZhiFu) ? Model.LabelZhiFu.Substring(0, 1) + "<br />" + Model.LabelZhiFu.Substring(1, 1) : string.Empty) + "</label>")
                                 </td>
                                 <td>
-                                    @Html.Raw("<label class='control-label' style='font-size:12px;text-align:center;'>使<br />:<br />" + (!string.IsNullOrEmpty(Model.LabelZhiShih) ? Model.LabelZhiShih.Substring(0, 1) + "<br />" + Model.LabelZhiShih.Substring(1, 1) : string.Empty) + "</label>")
+                                    @Html.Raw("<label class='control-label' style='font-size:12px;text-align:center;'>使<br />:<br />" + (!string.IsNullOrEmpty(Model.LabelZhiShi) ? Model.LabelZhiShi.Substring(0, 1) + "<br />" + Model.LabelZhiShi.Substring(1, 1) : string.Empty) + "</label>")
                                 </td>
                                 <td colspan="2">
                                     @Html.Raw("<label class='control-label' style='font-size:12px;text-align:center;'>符<br />首<br />:<br />" + (Model.LabelFuFirst ?? string.Empty) + "</label>")
@@ -383,6 +406,8 @@
                                 </td>
                                 <td>
                                     <label class="control-label" style="font-weight: normal;" id="LabelPalace7">兌</label>
+                                    <input type="hidden" id="hfLabelGMDKGoodGod7" value="@(Model.LabelGMDKGoodGod7 ?? string.Empty)" />
+                                    <input type="hidden" id="hfLabelGMDKBadGod7" value="@(Model.LabelGMDKBadGod7 ?? string.Empty)" />
                                 </td>
                             </tr>
                             <tr>
@@ -429,6 +454,8 @@
                                 </td>
                                 <td>
                                     <label class="control-label" style="font-weight: normal;" id="LabelPalace8">艮</label>
+                                    <input type="hidden" id="hfLabelGMDKGoodGod8" value="@(Model.LabelGMDKGoodGod8 ?? string.Empty)" />
+                                    <input type="hidden" id="hfLabelGMDKBadGod8" value="@(Model.LabelGMDKBadGod8 ?? string.Empty)" />
                                 </td>
                             </tr>
                             <tr>
@@ -468,6 +495,8 @@
                                 </td>
                                 <td>
                                     <label class="control-label" style="font-weight: normal;" id="LabelPalace1">坎</label>
+                                    <input type="hidden" id="hfLabelGMDKGoodGod1" value="@(Model.LabelGMDKGoodGod1 ?? string.Empty)" />
+                                    <input type="hidden" id="hfLabelGMDKBadGod1" value="@(Model.LabelGMDKBadGod1 ?? string.Empty)" />
                                 </td>
                             </tr>
                             <tr>
@@ -507,6 +536,8 @@
                                 </td>
                                 <td>
                                     <label class="control-label" style="font-weight: normal;" id="LabelPalace6">乾</label>
+                                    <input type="hidden" id="hfLabelGMDKGoodGod6" value="@(Model.LabelGMDKGoodGod6 ?? string.Empty)" />
+                                    <input type="hidden" id="hfLabelGMDKBadGod6" value="@(Model.LabelGMDKBadGod6 ?? string.Empty)" />
                                 </td>
                             </tr>
                             <tr>
@@ -564,6 +595,8 @@
                 八門：<label id="LabelEightDoorBody" class="control-label"></label><br />
                 地盤：<label id="LabelDPlateBody" class="control-label"></label><br />
                 九星：<label id="LabelNineStarBody" class="control-label"></label><br />
+                吉：<label id="LabelGMDKGoodGodBody" class="control-label"></label><br />
+                兇：<label id="LabelGMDKBadGodBody" class="control-label"></label><br />
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal">關閉</button>
