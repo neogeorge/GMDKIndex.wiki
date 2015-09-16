@@ -348,13 +348,13 @@
 
                             <tr>
                                 <td>
-                                    @Html.Raw("<label class='control-label' style='font-size:12px;'>符<br />:<br />" + (!string.IsNullOrEmpty(Model.LabelZhiFu) ? Model.LabelZhiFu.Substring(0, 1) + "<br />" + Model.LabelZhiFu.Substring(1, 1) : string.Empty) + "</label>")
+                                    @Html.Raw("<label class='control-label' style='font-size:12px;text-align:center;'>符<br />:<br />" + (!string.IsNullOrEmpty(Model.LabelZhiFu) ? Model.LabelZhiFu.Substring(0, 1) + "<br />" + Model.LabelZhiFu.Substring(1, 1) : string.Empty) + "</label>")
                                 </td>
                                 <td>
-                                    @Html.Raw("<label class='control-label' style='font-size:12px;'>使<br />:<br />" + (!string.IsNullOrEmpty(Model.LabelZhiShih) ? Model.LabelZhiShih.Substring(0, 1) + "<br />" + Model.LabelZhiShih.Substring(1, 1) : string.Empty) + "</label>")
+                                    @Html.Raw("<label class='control-label' style='font-size:12px;text-align:center;'>使<br />:<br />" + (!string.IsNullOrEmpty(Model.LabelZhiShih) ? Model.LabelZhiShih.Substring(0, 1) + "<br />" + Model.LabelZhiShih.Substring(1, 1) : string.Empty) + "</label>")
                                 </td>
                                 <td colspan="2">
-                                    @Html.Raw("<label class='control-label' style='font-size:12px;'>符<br />首<br />:<br />" + (Model.LabelFuFirst ?? string.Empty) + "</label>")
+                                    @Html.Raw("<label class='control-label' style='font-size:12px;text-align:center;'>符<br />首<br />:<br />" + (Model.LabelFuFirst ?? string.Empty) + "</label>")
                                 </td>
                             </tr>
                             <tr>
