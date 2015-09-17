@@ -81,7 +81,7 @@
 
     function RunClick() {
         $('#mode').val('1');
-        $('#Ask').val('1');
+        $('#ddlAsk').val('1');
         showProgressBar();
     }
 
