@@ -19,26 +19,45 @@
 
 <script type="text/javascript">
     $(function () {
+        //月下拉選單變更事件
+        $('#ddlMonth').change(function () {
+            $.ajax({
+                url: '@Url.Action("GetDayListItem", "EightText")' + '?year=' + $('#ddlYear').val() + '&month=' + $(this).val(),
+                type: 'GET',
+                dataType: 'json',
+                success: SetValue
+            });
+        });
+        //重新輸入資料按鈕事件
         $('#ResetBtn').click(function () {
             $('#divPanel1').show();
             $('#divPanel2').hide();
         });
-
+        //所求下拉選單變更事件
         $('#ddlAsk').change(function () {
             showProgressBar();
             $('#mode').val('2');
             $('form#formPost').submit();
         });
-
+        //宮位按鈕事件
         $('td[id^="td"]').click(function () {
             GetPopup(this);
         });
-
+        //吉方按鈕事件
         $('a[id^="ad"]').click(function () {
             GetPopup(this);
         });
     });
-
+    //月下拉選單變更連動日下拉選單值
+    function SetValue(data) {
+        $('#ddlDay').empty();
+        for (var i = 0; i < data.length; i++) {
+            $('#ddlDay').append(
+                $('<option></option>').attr('value', data[i].Value).text(data[i].Text)
+            );
+        }
+    }
+    //宮位明細彈跳視窗事件
     function GetPopup(obj) {
         var id = $(obj).attr('id');
         id = id.substring(2, 3);
@@ -78,13 +97,13 @@
 
         $('#LabelGMDKBadGodBody').text(currentGMDKBadGod);
     }
-
+    //送出按鈕事件
     function RunClick() {
         $('#mode').val('1');
         $('#ddlAsk').val('1');
         showProgressBar();
     }
-
+    //所求下拉選單變更後Keep吉方tab顯示
     function RunAsk() {
         $('.nav-tabs li a').attr('aria-expanded', 'false');
         $('.nav-tabs li a').eq(1).attr('aria-expanded', 'true');
@@ -179,12 +198,6 @@
             <li>
                 <a href="#tab2" data-toggle="tab">吉方</a>
             </li>
-            @*<li>
-                <a href="#tab3" data-toggle="tab">流年月</a>
-            </li>
-            <li>
-                <a href="#tab4" data-toggle="tab">24節氣</a>
-            </li>*@
         </ul>
 
         <div class="tab-content">
@@ -197,7 +210,7 @@
                     <table class="table" border="1" style="border-color: black;">
                         <tr>
                             <td style="border-color: black; text-align: center;">
-                                <h4 style="font-weight: bold;">分</h4>
+                                <h4 style="font-weight: bold;">時</h4>
                             </td>
                             <td style="border-color: black; text-align: center;">
                                 <h4 style="font-weight: bold;">日</h4>
